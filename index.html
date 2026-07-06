@@ -1,1 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VHS SYSTEM</title>
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+
+body{
+
+    background:#050505;
+    color:white;
+    height:100vh;
+    overflow:hidden;
+    font-family:monospace;
+
+}
+
+
+/* FUNDO VHS */
+
+body::before{
+
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.04),
+        rgba(255,255,255,0.04) 2px,
+        transparent 3px,
+        transparent 6px
+    );
+
+    pointer-events:none;
+
+    animation:scan 5s linear infinite;
+
+}
+
+
+/* RUÍDO */
+
+.noise{
+
+    position:fixed;
+    inset:0;
+
+    opacity:.15;
+
+    background-image:
+    url("https://upload.wikimedia.org/wikipedia/commons/7/70/TV_static.gif");
+
+    background-size:cover;
+
+    mix-blend-mode:screen;
+
+    pointer-events:none;
+
+}
+
+
+/* TELA INICIAL */
+
+#inicio{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    animation:entrada 2s;
+
+}
+
+
+
+/* FITA VHS */
+
+.vhs{
+
+    width:320px;
+
+    cursor:pointer;
+
+    animation:
+
+    flutuar 3s infinite ease-in-out,
+
+    defeito 2s infinite;
+
+
+    filter:
+
+    grayscale(80%)
+
+    contrast(130%)
+
+    brightness(.8);
+
+}
+
+
+.vhs:hover{
+
+    transform:scale(1.05);
+
+}
+
+
+
+/* TEXTO DA FITA */
+
+.texto-fita{
+
+    position:absolute;
+
+    margin-top:10px;
+
+    color:black;
+
+    background:#ddd;
+
+    padding:8px 35px;
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+
+    transform:rotate(-3deg);
+
+}
+
+
+
+/* GLITCH */
+
+.glitch{
+
+animation:glitch .15s infinite;
+
+}
+
+
+
+@keyframes glitch{
+
+
+0%{
+
+transform:translate(0);
+
+filter:none;
+
+}
+
+
+25%{
+
+transform:translate(-4px,2px);
+
+filter:
+
+hue-rotate(90deg);
+
+}
+
+
+50%{
+
+transform:translate(4px,-2px);
+
+filter:
+
+hue-rotate(180deg);
+
+}
+
+
+75%{
+
+transform:translate(-2px);
+
+}
+
+
+100%{
+
+transform:translate(0);
+
+}
+
+
+}
+
+
+
+
+@keyframes scan{
+
+
+from{
+
+transform:translateY(-100%);
+
+}
+
+
+to{
+
+transform:translateY(100%);
+
+}
+
+
+}
+
+
+
+
+@keyframes flutuar{
+
+
+0%{
+
+transform:translateY(0);
+
+}
+
+
+50%{
+
+transform:translateY(-15px);
+
+}
+
+
+100%{
+
+transform:translateY(0);
+
+}
+
+
+}
+
+
+
+
+@keyframes defeito{
+
+
+0%{
+
+filter:
+
+grayscale(100%)
+
+contrast(120%);
+
+}
+
+
+50%{
+
+filter:
+
+grayscale(60%)
+
+contrast(160%)
+
+hue-rotate(20deg);
+
+
+}
+
+
+100%{
+
+filter:
+
+grayscale(100%)
+
+contrast(120%);
+
+}
+
+
+}
+
+
+
+
+@keyframes entrada{
+
+
+from{
+
+opacity:0;
+
+}
+
+
+to{
+
+opacity:1;
+
+}
+
+
+}
+
+
+
+/* SEGUNDA TELA */
+
+#principal{
+
+display:none;
+
+height:100vh;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+
+}
+
+
+
+.seta{
+
+
+position:fixed;
+
+right:40px;
+
+bottom:40px;
+
+
+font-size:70px;
+
+cursor:pointer;
+
+color:white;
+
+
+text-shadow:
+
+3px 0 red,
+
+-3px 0 cyan;
+
+
+animation:
+
+piscar 1s infinite;
+
+
+}
+
+
+
+@keyframes piscar{
+
+
+50%{
+
+opacity:.3;
+
+}
+
+
+}
+
+
+
+/* VÍDEO VHS */
+
+.vhs-layer{
+
+
+position:fixed;
+
+inset:0;
+
+
+background:
+
+linear-gradient(
+
+90deg,
+
+rgba(255,0,0,.05),
+
+transparent,
+
+rgba(0,255,255,.05)
+
+);
+
+
+pointer-events:none;
+
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="noise"></div>
+
+<div class="vhs-layer"></div>
+
+
+
+<!-- PRIMEIRA TELA -->
+
+<section id="inicio">
+
+
+<div style="position:relative">
+
+
+<img 
+
+src="vhs.png"
+
+class="vhs"
+
+onclick="entrar()"
+
+
+>
+
+
+<div class="texto-fita">
+
+CLIQUE
+
+</div>
+
+
+</div>
+
+
+
+<p style="margin-top:40px;color:#777">
+
+INSIRA A FITA...
+
+</p>
+
+
+</section>
+
+
+
+
+<!-- SEGUNDA TELA -->
+
+
+<section id="principal">
+
+
+<h1 class="glitch">
+
+ARQUIVO DESCONHECIDO
+
+</h1>
+
+
+<p>
+
+Aguardando comando...
+
+</p>
+
+
+
+<div class="seta" onclick="contagem()">
+
+>
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<script>
+
+
+function entrar(){
+
+
+document.getElementById("inicio").style.display="none";
+
+
+document.getElementById("principal").style.display="flex";
+
+
+document.body.classList.add("glitch");
+
+
+
+}
+
+
+
+function contagem(){
+
+
+alert("CONTAGEM VIRÁ NA PARTE 2");
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+  </html>
