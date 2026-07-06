@@ -626,7 +626,35 @@ Aguardando comando...
 </section>
 
 
+function contagem(){
 
+let contador = document.getElementById("contador");
+
+contador.style.display="flex";
+
+let numero = 10;
+
+contador.innerHTML = numero;
+
+
+let tempo = setInterval(function(){
+
+numero--;
+
+contador.innerHTML = numero;
+
+
+if(numero <= 0){
+
+clearInterval(tempo);
+
+contador.innerHTML="";
+
+}
+
+},1000);
+
+}
 
 
 
